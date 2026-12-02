@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="Proyek web Damar Gumilar: Kalkulator KPR dan Game 2048. Gratis, jalan langsung di browser." />
+    <meta name="description" content="Web projects by Damar Gumilar: Mortgage Calculator and Game 2048. Free, running right in your browser." />
     <link rel="icon" href="data:," />
-    <title>Proyek Web — Damar Gumilar</title>
+    <title>Web Projects — Damar Gumilar</title>
     <style>
       @font-face{ font-family:"Poppins"; font-style:normal; font-weight:500; font-display:swap; src:url("assets/fonts/poppins-500.woff2") format("woff2"); }
       @font-face{ font-family:"Poppins"; font-style:normal; font-weight:600; font-display:swap; src:url("assets/fonts/poppins-600.woff2") format("woff2"); }
@@ -35,6 +35,45 @@
 
       /* ---------- Header ---------- */
       header { margin-bottom: 44px; }
+      .header-top {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-bottom: 28px;
+      }
+      .lang-switch {
+        display: inline-flex;
+        gap: 8px;
+      }
+      .lang-btn {
+        appearance: none;
+        -webkit-appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        min-width: 56px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 2px solid var(--line);
+        background: var(--paper);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      }
+      .lang-btn:active { transform: scale(0.97); }
+      .lang-btn:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .lang-btn.is-active {
+        background: var(--ink);
+        color: #ffffff;
+      }
       h1 {
         font-size: clamp(2.4rem, 7vw, 3.6rem);
         font-weight: 800;
@@ -153,6 +192,7 @@
       @media (max-width: 600px) {
         .wrap { padding: 44px 18px 36px; }
         header { margin-bottom: 32px; }
+        .header-top { margin-bottom: 22px; }
         .card {
           flex-direction: column;
           align-items: flex-start;
@@ -164,15 +204,21 @@
         footer { flex-direction: column; gap: 4px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .btn { transition: none; }
+        .btn, .lang-btn { transition: none; }
       }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header>
-        <h1>Proyek Web</h1>
-        <p class="subtitle">Kalkulator &amp; game gratis, jalan langsung di browser — tanpa instalasi.</p>
+        <div class="header-top">
+          <div class="lang-switch" role="group" aria-label="Language / Bahasa">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+          </div>
+        </div>
+        <h1 id="t-title">Web Projects</h1>
+        <p class="subtitle" id="t-subtitle">Free calculators &amp; games, running right in your browser — no installation.</p>
       </header>
 
       <main>
@@ -186,11 +232,11 @@
               </svg>
             </div>
             <div class="card-body">
-              <h2>Kalkulator KPR</h2>
-              <p>Simulasi cicilan rumah: bunga fixed lalu floating, dana awal (DP, BPHTB, provisi, notaris), dan tabel angsuran.</p>
+              <h2 id="t-kpr-title">Mortgage Calculator</h2>
+              <p id="t-kpr-desc">Simulate your home loan payments: fixed rate then floating, upfront costs (down payment, transfer tax, bank fee, notary), and the yearly payment schedule.</p>
               <div class="tech">HTML · CSS · JavaScript</div>
             </div>
-            <a class="btn" href="https://damarff.github.io/kalkulator-kpr/">Buka kalkulator</a>
+            <a class="btn" id="t-kpr-btn" href="https://damarff.github.io/kalkulator-kpr/">Open calculator</a>
           </li>
 
           <li class="card">
@@ -205,18 +251,120 @@
             </div>
             <div class="card-body">
               <h2>Game 2048</h2>
-              <p>Gabungkan angka yang sama sampai 2048. Keyboard, geser layar, skor terbaik tersimpan.</p>
+              <p id="t-game-desc">Merge matching numbers until you reach 2048. Keyboard, touch swipe, best score saved.</p>
               <div class="tech">HTML · CSS · JavaScript</div>
             </div>
-            <a class="btn" href="https://damarff.github.io/game-2048/">Main 2048</a>
+            <a class="btn" id="t-game-btn" href="https://damarff.github.io/game-2048/">Play 2048</a>
           </li>
         </ul>
       </main>
 
       <footer>
         <span class="owner">Damar Gumilar · <a href="https://github.com/damarff">github.com/damarff</a></span>
-        <p class="note">Semua proyek jalan sepenuhnya di browser.</p>
+        <p class="note" id="t-footer-note">All projects run entirely in your browser.</p>
       </footer>
     </div>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = "lang";
+        var translations = {
+          en: {
+            htmlLang: "en",
+            title: "Web Projects — Damar Gumilar",
+            metaDesc: "Web projects by Damar Gumilar: Mortgage Calculator and Game 2048. Free, running right in your browser.",
+            heading: "Web Projects",
+            subtitle: "Free calculators & games, running right in your browser — no installation.",
+            kprTitle: "Mortgage Calculator",
+            kprDesc: "Simulate your home loan payments: fixed rate then floating, upfront costs (down payment, transfer tax, bank fee, notary), and the yearly payment schedule.",
+            kprBtn: "Open calculator",
+            gameDesc: "Merge matching numbers until you reach 2048. Keyboard, touch swipe, best score saved.",
+            gameBtn: "Play 2048",
+            footerNote: "All projects run entirely in your browser."
+          },
+          id: {
+            htmlLang: "id",
+            title: "Proyek Web — Damar Gumilar",
+            metaDesc: "Proyek web Damar Gumilar: Kalkulator KPR dan Game 2048. Gratis, jalan langsung di browser.",
+            heading: "Proyek Web",
+            subtitle: "Kalkulator & game gratis, jalan langsung di browser — tanpa instalasi.",
+            kprTitle: "Kalkulator KPR",
+            kprDesc: "Simulasi cicilan rumah: bunga fixed lalu floating, dana awal (DP, BPHTB, provisi, notaris), dan tabel angsuran.",
+            kprBtn: "Buka kalkulator",
+            gameDesc: "Gabungkan angka yang sama sampai 2048. Keyboard, geser layar, skor terbaik tersimpan.",
+            gameBtn: "Main 2048",
+            footerNote: "Semua proyek jalan sepenuhnya di browser."
+          }
+        };
+
+        var els = {
+          title: document.getElementById("t-title"),
+          subtitle: document.getElementById("t-subtitle"),
+          kprTitle: document.getElementById("t-kpr-title"),
+          kprDesc: document.getElementById("t-kpr-desc"),
+          kprBtn: document.getElementById("t-kpr-btn"),
+          gameDesc: document.getElementById("t-game-desc"),
+          gameBtn: document.getElementById("t-game-btn"),
+          footerNote: document.getElementById("t-footer-note")
+        };
+        var metaDesc = document.querySelector('meta[name="description"]');
+        var buttons = document.querySelectorAll(".lang-btn");
+
+        function isValid(lang) {
+          return lang === "en" || lang === "id";
+        }
+
+        function getInitialLang() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var fromUrl = params.get("lang");
+            if (isValid(fromUrl)) return fromUrl;
+          } catch (e) {}
+          try {
+            var saved = window.localStorage.getItem(STORAGE_KEY);
+            if (isValid(saved)) return saved;
+          } catch (e) {}
+          return "en";
+        }
+
+        function applyLang(lang, save) {
+          if (!isValid(lang)) lang = "en";
+          var t = translations[lang];
+          document.documentElement.lang = t.htmlLang;
+          document.title = t.title;
+          if (metaDesc) metaDesc.setAttribute("content", t.metaDesc);
+          if (els.title) els.title.textContent = t.heading;
+          if (els.subtitle) els.subtitle.textContent = t.subtitle;
+          if (els.kprTitle) els.kprTitle.textContent = t.kprTitle;
+          if (els.kprDesc) els.kprDesc.textContent = t.kprDesc;
+          if (els.kprBtn) els.kprBtn.textContent = t.kprBtn;
+          if (els.gameDesc) els.gameDesc.textContent = t.gameDesc;
+          if (els.gameBtn) els.gameBtn.textContent = t.gameBtn;
+          if (els.footerNote) els.footerNote.textContent = t.footerNote;
+
+          for (var i = 0; i < buttons.length; i++) {
+            var btn = buttons[i];
+            var active = btn.getAttribute("data-lang") === lang;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          }
+
+          if (save) {
+            try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+          }
+        }
+
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].addEventListener("click", function () {
+            var lang = this.getAttribute("data-lang");
+            applyLang(lang, true);
+          });
+        }
+
+        var initial = getInitialLang();
+        // Persist URL choice too, so a shared ?lang= link sticks on next visit
+        applyLang(initial, true);
+      })();
+    </script>
   </body>
 </html>
